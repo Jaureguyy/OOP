@@ -1,0 +1,1 @@
+This repository has been created to study Object-Oriented Programming **(OOP)**. The documentation will be written over time.
