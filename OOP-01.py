@@ -47,7 +47,7 @@ Cidade: {self.cidade}
 # Initialize an object
 s1 = Sobrevivente("Henry", 18, "Áurea", 43, 14)
 # s1.status() 
-print(s1)
+print(s1)  ## Normalmente este print mostra a classe e endereço de mermória do objeto, porém o método .__str__() responsável pode ser alterado
 
 # Print the attribute __doc__ (it is the docstring at the start of the class)
 print(s1.__doc__)
