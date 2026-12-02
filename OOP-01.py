@@ -1,5 +1,12 @@
 # Start a new class
 class Sobrevivente:
+    # Class documentation
+    """
+    This class models a survivor, who has 'nome', 'idade', 'cidade', 'vida' and 'insanidade'.
+
+    The attribute 'insanidade' is the survivor's insanity and if it is too high the person will get
+    angry and can attack his friends or say strange things.
+    """
     # Método Construtor
     def __init__(self, nome, idade, cidade, vida, insanidade):
         # Initialize instance attributes
@@ -38,3 +45,6 @@ Cidade: {self.cidade}
 s1 = Sobrevivente("Henry", 18, "Áurea", 43, 14)
 s1.status()
 s1.__str__()
+
+# Print the attribute __doc__ (it is the docstring at the start of the class)
+print(s1.__doc__)
