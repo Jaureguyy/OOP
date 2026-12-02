@@ -36,15 +36,22 @@ Cidade: {self.cidade}
 """)
 
     def __str__(self):
-        print(f"""
+        return (f"""
 {self.nome} está com HP:{self.vida} e {self.insanidade} de insanidade""")
 
+    def __getstate__(self):
+        return (f"""A insanidade de {self.nome} é {self.insanidade}""")
 
+# -------------------------------------------------------------------
 
 # Initialize an object
 s1 = Sobrevivente("Henry", 18, "Áurea", 43, 14)
-s1.status()
-s1.__str__()
+# s1.status() 
+print(s1)
 
 # Print the attribute __doc__ (it is the docstring at the start of the class)
 print(s1.__doc__)
+
+# Call the .__getstate__() method and  read the.__dict__ attribute
+print(s1.__dict__)   ## Show the object's attributes as a dictionary
+print(s1.__getstate__()) ## The .__getstate__() method shows the object's state which can be overrided like it has been done. By default the output will be as .__dict__
