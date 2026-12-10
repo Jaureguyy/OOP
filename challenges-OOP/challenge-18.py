@@ -3,25 +3,34 @@ Create the Churrasco class that can show how many people will be at the barbecue
 """
 
 class Churrasco:
-    """
-    Considere 400g de carne por pessoa e o preço 75,00/kg
-    """
+    # Atributos de classe:
+    custo_carne:float = 80
+    quantidade_individual:int = 0.400 # Já está em gramas para não converter depois
+
     def __init__(self, titulo, pessoas):
         self.nome = titulo
-        self.pessoas = float(pessoas)
-        self. quantidade_carne = (self.pessoas * 400)/1000
-        self.valor_total = (self.quantidade_carne * 75)
-        self.valor_pessoa = self.valor_total / self.pessoas
+        self.quantidade_pessoas:int = pessoas
 
-    def analise(self):
-        print(f"""
-Analisando {self.nome} com {int(self.pessoas)} convidados:
-Para {int(self.pessoas)} pessoas é necessário {self.quantidade_carne:.2f}Kg de carne
-O valor total será de R${self.valor_total:.2f} e por pessoa R${self.valor_pessoa:.2f}
-""")
+    def calcular_total_carne(self) -> float:  
+        return self.quantidade_pessoas * Churrasco.quantidade_individual
+
+    def calcular_custo_total(self) -> float:
+        return self.calcular_total_carne() * Churrasco.custo_carne
+
+    def calcular_custo_individual(self) -> float:
+        return self.calcular_custo_total() / self.quantidade_pessoas
+
+    def analisar(self):
+        return f"""
+Analisando {self.nome} para {self.quantidade_pessoas} convidados
+Considerando que cada um consuma {Churrasco.quantidade_individual}Kg e o preço da carne é R${Churrasco.custo_carne:.2f}
+É recomendado {self.calcular_total_carne()}Kg de carne, custando R${self.calcular_custo_total():.2f} no total
+R${self.calcular_custo_individual():.2f} por pessoa
+"""
+
 
 
 ## Instanciando objeto
 
 churrasco = Churrasco("Festa na Chácara", 10)
-churrasco.analise()
+print(churrasco.analisar())
