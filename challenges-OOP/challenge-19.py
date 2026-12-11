@@ -2,6 +2,7 @@
 Create the 'Livro' class that receives the total number of a book's pages as an instance attribute and has a method which skips X pages.
 It must validate if the book ends to not allow pass the limit.
 """
+import time
 
 class Livro:
 
@@ -24,10 +25,11 @@ class Livro:
                                                                              
     def ler_paginas(self,quantidade):                                        # print, caso ao contrário ele irá chegar na última 
         for pagina in range(quantidade):                                     # página, porém sempre mostrará a página anterior
-            if not self.limite_paginas():                                    #
-                self.pagina_atual += 1                                       #
-                print(f"Pag {self.pagina_atual} >", end = " ")               #
-        print(f"Você está na página {self.pagina_atual}\n")                  #
+            if not self.limite_paginas():                                    
+                self.pagina_atual += 1                                       
+                print(f"Pag {self.pagina_atual} >", end = " ", flush = True) # Adiciona flush = True -> Assim ele da print na hora
+                time.sleep(0.3)                                              # e os prints não são descarregados de uma vez pelo 
+        print(f"Você está na página {self.pagina_atual}\n")                  # buffer 
 
 livro01 = Livro("Entendendo Algorítmos", 50)
 livro01.ler_paginas(10)
