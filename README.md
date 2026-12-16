@@ -18,3 +18,7 @@
 - Herança de Classes:
 
 Class inheritance is when a class receives attributes and methods from a "parent class". The concept is a relationship between general and particular classes.
+
+- Abstração:
+
+Abstraction is the practice of ignoring what doesn't matter in order to focus on the essential.
